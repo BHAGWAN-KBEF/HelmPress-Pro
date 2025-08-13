@@ -1,0 +1,83 @@
+# Global settings
+global:
+  storageClass: ""
+
+# Name overrides
+nameOverride: ""
+fullnameOverride: ""
+
+# MySQL configuration
+mysql:
+  enabled: true
+  image:
+    repository: mysql
+    tag: "8.0"
+    pullPolicy: IfNotPresent
+  port: 3306
+  replicas: 1
+  persistence:
+    enabled: true
+    size: 10Gi
+    storageClass: ""
+  resources:
+    requests:
+      memory: "256Mi"
+      cpu: "250m"
+    limits:
+      memory: "512Mi"
+      cpu: "500m"
+  auth:
+    rootPassword: "rootpassword"
+    database: "wordpress"
+    username: "wordpress"
+    password: "wordpresspass"
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+
+# WordPress configuration
+wordpress:
+  enabled: true
+  image:
+    repository: wordpress
+    tag: "latest"
+    pullPolicy: IfNotPresent
+  port: 80
+  replicas: 1
+  persistence:
+    enabled: true
+    size: 5Gi
+    storageClass: ""
+  resources:
+    requests:
+      memory: "128Mi"
+      cpu: "100m"
+    limits:
+      memory: "256Mi"
+      cpu: "200m"
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+
+# Service configuration
+service:
+  type: ClusterIP
+  port: 80
+
+# Ingress configuration
+ingress:
+  enabled: true
+  className: "nginx"
+  annotations: {}
+  hosts:
+    - host: project.kbefkbef.online
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+
+# Security context
+securityContext:
+  runAsNonRoot: false
+  runAsUser: 999
+  fsGroup: 999
